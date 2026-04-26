@@ -11,7 +11,12 @@ variable "worker_count" {
   default = 5
 }
 
-variable "instance_type" {
-  description = "Tamano de la VM"
-  default = "medium"
+variable "loc" {
+  description = "Ubicación de Azure"
+  type        = string
+}
+
+variable "rg_name" {
+  description = "Nombre del resource group"
+  type        = string
 }

@@ -2,7 +2,7 @@
 resource "aws_instance" "k8s_master" {
   count         = var.num_masters
   ami           = var.ami
-  instance_type = "t3.medium"
+  instance_type = var.master_instance_type
   tags = {
     Name = "k8s-master-${count.index}"
     Role = "master"
@@ -13,7 +13,7 @@ resource "aws_instance" "k8s_master" {
 resource "aws_instance" "k8s_worker" {
   count         = var.num_workers
   ami           = var.ami
-  instance_type = "t3.large"
+  instance_type = var.worker_instance_type
   tags =  {
     Name = "k8s-worker-${count.index}"
     Role = "worker"

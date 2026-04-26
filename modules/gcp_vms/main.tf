@@ -2,12 +2,12 @@
 resource "google_compute_instance" "master" {
   count        = var.num_masters
   name         = "master-${count.index}"
-  machine_type = "e2-medium" 
+  machine_type = var.master_machine_type 
 
   boot_disk {
     initialize_params {
       image = var.image_id
-      size  = 100
+      size  = var.master_disk_size
     }
   }
 
@@ -20,12 +20,12 @@ resource "google_compute_instance" "master" {
 resource "google_compute_instance" "worker" {
   count        = var.num_workers
   name         = "worker-${count.index}"
-  machine_type = "e2-standard-4" 
+  machine_type = var.worker_machine_type 
   
   boot_disk {
     initialize_params {
       image = var.image_id
-      size  = 200 
+      size  = var.worker_disk_size 
     }
   }
 

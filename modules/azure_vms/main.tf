@@ -4,7 +4,7 @@ resource "azurerm_linux_virtual_machine" "master" {
   resource_group_name    = var.rg
   location               = var.loc
   size                   = "Standard_D2s_v3"
-  network_interface_ids  = [azurerm_network_interface.m_nic[count.index].id]
+  network_interface_ids  = [azurerm_network_interface.k8s_nic[count.index].id]
 
   os_disk { 
     storage_account_type = "Standard_LRS"
@@ -19,7 +19,7 @@ resource "azurerm_linux_virtual_machine" "worker" {
   resource_group_name    = var.rg
   location               = var.loc
   size                   = "Standard_D4s_v3"
-  network_interface_ids  = [azurerm_network_interface.m_nic[count.index].id]
+  network_interface_ids  = [azurerm_network_interface.k8s_nic[var.num_masters + count.index].id]
 
   os_disk { 
     storage_account_type = "Standard_LRS"
