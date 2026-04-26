@@ -7,7 +7,7 @@ resource "google_compute_instance" "master" {
   boot_disk {
     initialize_params {
       image = var.image_id
-      size  = 40
+      size  = 100
     }
   }
 
@@ -25,7 +25,7 @@ resource "google_compute_instance" "worker" {
   boot_disk {
     initialize_params {
       image = var.image_id
-      size  = 80 
+      size  = 200 
     }
   }
 

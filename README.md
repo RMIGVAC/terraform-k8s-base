@@ -67,9 +67,11 @@ This repository provides an automated deployment model for Kubernetes virtual in
 
 ```bash
 terraform init
+```
 
 3. **Deploy**
 
 ```bash
 # Example deployment on Azure
 terraform apply -var="target_cloud=azure" -var="image_id=[IMAGE_ID]"
+```
